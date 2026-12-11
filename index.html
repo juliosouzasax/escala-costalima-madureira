@@ -14,7 +14,7 @@
   /* ===== base: celular ===== */
   header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.96);backdrop-filter:blur(8px);padding:14px 14px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
   .brand small{display:block;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:10px;font-weight:700;margin-bottom:3px}
-  .brand h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .brand h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
   .today{color:var(--muted);font-size:13px}
   .today b{color:var(--text)}
   nav{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;width:100%}
@@ -70,7 +70,7 @@
   /* ===== computador / TV da recepção ===== */
   @media (min-width:1000px){
     header{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding:28px 32px 18px;gap:16px}
-    .brand h1{font-size:26px}
+    .brand h1{font-size:30px}
     nav{width:auto}
     nav button{flex:none;padding:8px 16px;min-height:0}
     main{padding:24px 32px 48px}
@@ -86,11 +86,12 @@
     .mini{font-size:11.5px;padding:4px 7px}
     .hol{margin-top:auto}
   }
+  #unitname{color:var(--gold)}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><small>Costa Lima Odontologia · <span id="unitname">Madureira</span></small><h1>Escala de Consultórios</h1></div>
+  <div class="brand"><small>Costa Lima Odontologia · Escala de Consultórios</small><h1>Unidade <span id="unitname">Madureira</span></h1></div>
   <div class="today" id="today"></div>
   <nav id="units">
     <button data-u="madureira" class="on">Madureira</button>
@@ -152,7 +153,7 @@ document.getElementById("today").innerHTML="Hoje: <b>"+now.toLocaleDateString("p
 
 function render(){
   const U=UNIDADES[unidade], S=U.semana, nC=S[1].length;
-  document.getElementById("unitname").textContent=U.nome;
+  document.getElementById("unitname").textContent=U.nome; document.title="Escala — Costa Lima "+U.nome;
   document.querySelectorAll("#units button").forEach(b=>b.classList.toggle("on",b.dataset.u===unidade));
   const escalaDo=d=>(FECHADO.includes(iso(d))||d.getDay()===0)?null:S[d.getDay()];
   const role=r=>r?`<small>${r}</small>`:"";
