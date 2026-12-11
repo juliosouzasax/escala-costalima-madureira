@@ -2,123 +2,134 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
 <title>Escala de Consultórios — Costa Lima Odontologia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0f1115;--panel:#171a21;--line:#262a33;--text:#eef0f4;--muted:#8a93a3;--gold:#c9a45c}
+  :root{
+    --bg:#0a0a0b; --card:#141416; --card2:#1a1a1d; --line:#2a2a2e; --text:#f4f4f5; --muted:#a1a1aa;
+    --gold:#d6b46a; --gold2:#f0d78c; --gold3:#a8823b;
+    --goldgrad:linear-gradient(180deg,#f2d88d 0%,#d9b765 45%,#b8903f 100%);
+    --goldtext:linear-gradient(180deg,#f6e3a3 0%,#d8b363 55%,#a9803a 100%);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-  /* ===== base: celular ===== */
-  header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.96);backdrop-filter:blur(8px);padding:14px 14px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-  .brand small{display:block;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:10px;font-weight:700;margin-bottom:3px}
-  .brand h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
-  .today{color:var(--muted);font-size:13px}
-  .today b{color:var(--text)}
-  nav{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;width:100%}
-  nav button{flex:1;background:none;border:0;color:var(--muted);font:600 14px Inter,sans-serif;padding:10px 6px;border-radius:7px;cursor:pointer;min-height:42px}
-  nav button.on{background:var(--gold);color:#111}
-  main{padding:16px 14px 32px;max-width:1400px;margin:0 auto}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;top:-180px;right:-160px;width:420px;height:420px;border-radius:50%;
+    border-bottom:2px solid rgba(240,215,140,.55);border-left:1px solid rgba(240,215,140,.15);transform:rotate(-20deg);
+    box-shadow:0 30px 80px -30px rgba(214,180,106,.35);pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
+
+  /* topo */
+  .logo{text-align:center;margin-bottom:14px}
+  .logo .l1{font-family:Cinzel,serif;font-weight:600;font-size:30px;letter-spacing:.08em;line-height:1;
+    background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .l2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.42em;color:var(--gold);margin-top:6px;padding-left:.42em}
+  h1{text-align:center;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+
+  .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+  .seg button{flex:1;background:none;border:0;color:var(--text);font:500 16px Inter,sans-serif;padding:12px 8px;border-radius:10px;cursor:pointer;min-height:46px;position:relative}
+  .seg button.on{background:var(--goldgrad);color:#17130a;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px -6px rgba(214,180,106,.6)}
+  .seg.units{margin:0 16px 14px}
+  .seg.views button:not(.on)+button:not(.on)::before{content:"";position:absolute;left:-2px;top:22%;bottom:22%;width:1px;background:var(--line)}
+
+  /* dia */
+  .dayhead{margin:24px 2px 14px}
+  .dayhead h2{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .dayhead p{color:var(--muted);font-size:16px;margin-top:4px}
+  .dayhead .hol{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(214,180,106,.4);border-radius:999px;padding:4px 10px}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .stat{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;gap:12px}
+  .stat svg{width:26px;height:26px;flex:none;color:var(--gold)}
+  .stat .sep{width:1px;align-self:stretch;background:var(--line)}
+  .stat b{font-size:24px;font-weight:800;margin-right:6px}
+  .stat span{font-size:15px}
+
+  /* consultório */
+  .rooms{display:grid;gap:10px}
+  .room{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 14px}
+  .bar{width:6px;align-self:stretch;border-radius:6px;flex:none;margin:4px 0}
+  .num{flex:none;width:96px}
+  .num small{display:block;font-size:11px;letter-spacing:.08em;color:#d4d4d8;font-weight:500}
+  .num b{display:block;font-size:42px;font-weight:800;line-height:1;margin-top:2px;letter-spacing:-.02em;
+    background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .vsep{width:1px;align-self:stretch;background:var(--line);flex:none}
+  .who{min-width:0}
+  .who strong{display:block;font-size:20px;font-weight:800;line-height:1.2}
+  .who span{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+  .room.vaga .who strong{color:#fca5a5}
+  .closed{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:36px;text-align:center;color:var(--muted);font-size:17px}
+
+  /* semana / mês */
   .view{display:none}.view.on{display:block}
+  .list{display:grid;gap:14px;margin-top:22px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .block.today{border-color:rgba(214,180,106,.7);box-shadow:0 0 0 1px rgba(214,180,106,.25)}
+  .block.past{opacity:.45}
+  .block h3{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:800;margin-bottom:10px}
+  .block h3 small{color:var(--muted);font-weight:500;font-size:13px}
+  .block.today h3{color:var(--gold2)}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .row .bar{width:4px;margin:0;height:30px;align-self:center}
+  .row .n{flex:none;width:30px;font-weight:800;font-size:16px;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .row .p{min-width:0;flex:1}
+  .row .p strong{font-size:15px;font-weight:700}
+  .row .p span{color:var(--muted);font-size:13px;margin-left:6px}
+  .row.vaga .p strong{color:#fca5a5}
+  .holnote{font-size:13px;color:var(--gold);font-weight:600;margin-top:2px}
 
-  .hoje-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:12px}
-  .hoje-head h2{font-size:20px;font-weight:800}
-  .hoje-head span{color:var(--muted);font-size:13px}
-  .rooms{display:grid;grid-template-columns:1fr;gap:10px}
-  .room{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-  .room .n{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-  .room .who{font-size:20px;font-weight:800;line-height:1.2}
-  .room .role{font-size:14px;opacity:.85}
-  .closed{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--muted);font-size:17px}
+  footer{color:var(--muted);text-align:center;font-size:14px;margin-top:26px}
 
-  /* semana: cartões por dia */
-  .week{display:grid;gap:12px}
-  .wday{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .wday.is-today{border-color:var(--gold)}
-  .wday h3{font-size:15px;font-weight:800;margin-bottom:8px}
-  .wday.is-today h3{color:var(--gold)}
-  .wslots{display:grid;gap:6px}
-  .chip{border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.25}
-  .chip small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
-  .chip .c{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
-
-  /* mês: lista no celular */
-  .cal{display:grid;grid-template-columns:1fr;gap:8px}
-  .cal .h,.cell.blank{display:none}
-  .cell{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px}
-  .cell.is-today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-  .cell .d{font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-  .cell .d .wd{color:var(--muted);font-weight:600;font-size:13px;margin-left:6px}
-  .cell .d em{font-style:normal;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
-  .mini{border-radius:6px;padding:6px 8px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hol{font-size:12px;color:var(--muted);font-style:italic}
-  .cell.holiday{background:#1d1f25}
-  .cell.past{opacity:.45}
-
-  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
-  .legend .chip{padding:6px 10px;font-size:12px}
-  footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
-
-  /* ===== tablet ===== */
-  @media (min-width:640px){
-    .rooms{grid-template-columns:1fr 1fr}
-    .week{grid-template-columns:1fr 1fr}
-    .cal{grid-template-columns:1fr 1fr}
+  /* computador / TV */
+  @media (min-width:900px){
+    .wrap{max-width:1180px;padding:32px 32px 40px}
+    .logo .l1{font-size:38px} h1{font-size:34px}
+    .top-controls{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;max-width:900px;margin:0 auto}
+    .seg.units{margin:0}
+    .rooms{grid-template-columns:1fr 1fr;gap:14px}
+    .stats{max-width:560px}
+    .list{grid-template-columns:repeat(3,1fr)}
+    #mes .list{grid-template-columns:repeat(4,1fr)}
+    .block.past{opacity:.6}
   }
-  /* ===== computador / TV da recepção ===== */
-  @media (min-width:1000px){
-    header{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding:28px 32px 18px;gap:16px}
-    .brand h1{font-size:30px}
-    nav{width:auto}
-    nav button{flex:none;padding:8px 16px;min-height:0}
-    main{padding:24px 32px 48px}
-    .rooms{grid-template-columns:repeat(var(--n,4),1fr);gap:14px}
-    .room{min-height:130px;padding:18px;gap:10px}
-    .week{grid-template-columns:repeat(3,1fr)}
-    .cal{grid-template-columns:repeat(6,1fr)}
-    .cal .h{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px}
-    .cell.blank{display:block;background:transparent;border:0}
-    .cell{min-height:150px}
-    .cell .d .wd{display:none}
-    .cell.past{opacity:1}
-    .mini{font-size:11.5px;padding:4px 7px}
-    .hol{margin-top:auto}
-  }
-  #unitname{color:var(--gold)}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><small>Costa Lima Odontologia · Escala de Consultórios</small><h1>Unidade <span id="unitname">Madureira</span></h1></div>
-  <div class="today" id="today"></div>
-  <nav id="units">
-    <button data-u="madureira" class="on">Madureira</button>
-    <button data-u="recreio">Recreio</button>
-  </nav>
-  <nav id="views">
-    <button data-v="hoje" class="on">Hoje</button>
-    <button data-v="semana">Semana</button>
-    <button data-v="mes">Janeiro 2027</button>
-  </nav>
-</header>
-<main>
+<div class="wrap">
+  <div class="logo"><div class="l1">COSTA LIMA</div><div class="l2">ODONTOLOGIA</div></div>
+  <h1>Escala de consultórios</h1>
+  <div class="top-controls">
+    <div class="seg units" id="units">
+      <button data-u="madureira" class="on">Madureira</button>
+      <button data-u="recreio">Recreio</button>
+    </div>
+    <div class="seg views" id="views">
+      <button data-v="hoje" class="on">Hoje</button>
+      <button data-v="semana">Semana</button>
+      <button data-v="mes">Janeiro 2027</button>
+    </div>
+  </div>
+
   <section class="view on" id="hoje"></section>
   <section class="view" id="semana"></section>
   <section class="view" id="mes"></section>
-  <div class="legend" id="legend"></div>
-</main>
-<footer>Atualizado em 11/12/2026</footer>
+
+  <footer>Atualizado em 11/12/2026</footer>
+</div>
 
 <script>
 // ====== DADOS (editar aqui) ======
+// cor = barrinha lateral de cada dentista
 const PESSOAS = {
-  "Arthur":{bg:"#dbeafe",fg:"#1e3a8a"}, "Patrícia":{bg:"#fce7f3",fg:"#831843"}, "Juliane":{bg:"#fef9c3",fg:"#713f12"},
-  "Barriolo":{bg:"#ffedd5",fg:"#7c2d12"}, "Dr. Felipe":{bg:"#ccfbf1",fg:"#134e4a"}, "Dra. Jéssica":{bg:"#ede9fe",fg:"#4c1d95"},
-  "Dra. Maria":{bg:"#f9a8d4",fg:"#831843"}, "Dr. Clauber":{bg:"#dcfce7",fg:"#14532d"}, "Dra. Michele":{bg:"#5eead4",fg:"#134e4a"},
-  "Dra. Michelle":{bg:"#5eead4",fg:"#134e4a"}, "Dra. Jullya":{bg:"#93c5fd",fg:"#1e3a8a"}, "Dra. Cíntia / Ramos":{bg:"#fdba74",fg:"#7c2d12"},
-  "Dra. Janine":{bg:"#fde047",fg:"#713f12"}, "Dra. Luisa":{bg:"#c4b5fd",fg:"#4c1d95"}, "VAGA":{bg:"#fee2e2",fg:"#991b1b"}
+  "Arthur":"#3b82f6", "Patrícia":"#f472b6", "Juliane":"#facc15", "Barriolo":"#fb923c",
+  "Dr. Felipe":"#14b8a6", "Dra. Jéssica":"#8b5cf6", "Dra. Maria":"#d946ef", "Dr. Clauber":"#22c55e",
+  "Dra. Michele":"#2dd4bf", "Dra. Michelle":"#2dd4bf", "Dra. Jullya":"#38bdf8", "Dra. Cíntia / Ramos":"#f97316",
+  "Dra. Janine":"#eab308", "Dra. Luisa":"#a78bfa", "VAGA":"#ef4444"
 };
 const UNIDADES = {
   madureira:{nome:"Madureira", semana:{
@@ -145,50 +156,55 @@ const FECHADO = ["2027-01-01"];
 
 const DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const col=n=>PESSOAS[n]||{bg:"#2a2f3a",fg:"#eef0f4"};
-const now=new Date(); const todayIso=iso(now);
-let unidade=(location.hash.replace("#","")||"madureira"); if(!UNIDADES[unidade]) unidade="madureira";
+const cor=n=>PESSOAS[n]||"#71717a";
+const nome=n=>n==="VAGA"?"Vaga em aberto":n;
+const pad=i=>String(i+1).padStart(2,"0");
+const now=new Date(), todayIso=iso(now);
+const ICON_TOOTH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 2.2 1 3.6 1.5 5.5.6 2.4.8 8 2.8 8 1.6 0 1.7-5.5 4.2-5.5s2.6 5.5 4.2 5.5c2 0 2.2-5.6 2.8-8 .5-1.9 1.5-3.3 1.5-5.5C20.5 5 19 3 16.5 3c-1.9 0-2.9 1-4.5 1S9.4 3 7.5 3z"/></svg>';
+const ICON_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 
-document.getElementById("today").innerHTML="Hoje: <b>"+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+"</b>";
+let unidade=location.hash.replace("#","")||"madureira"; if(!UNIDADES[unidade]) unidade="madureira";
 
 function render(){
-  const U=UNIDADES[unidade], S=U.semana, nC=S[1].length;
-  document.getElementById("unitname").textContent=U.nome; document.title="Escala — Costa Lima "+U.nome;
+  const U=UNIDADES[unidade], S=U.semana;
+  document.title="Escala — Costa Lima "+U.nome;
   document.querySelectorAll("#units button").forEach(b=>b.classList.toggle("on",b.dataset.u===unidade));
-  const escalaDo=d=>(FECHADO.includes(iso(d))||d.getDay()===0)?null:S[d.getDay()];
-  const role=r=>r?`<small>${r}</small>`:"";
+  const escala=d=>(FECHADO.includes(iso(d))||d.getDay()===0)?null:S[d.getDay()];
 
-  // Hoje
-  const e=escalaDo(now), fer=FERIADOS[todayIso];
-  let h=`<div class="hoje-head"><h2>${DIAS[now.getDay()]}</h2><span>${now.toLocaleDateString("pt-BR")}${fer?" · "+fer:""}</span></div>`;
-  h+= !e ? `<div class="closed">Sem atendimento hoje</div>` :
-    `<div class="rooms" style="--n:${nC}">`+e.map(([n,r],i)=>{const c=col(n);return `<div class="room" style="background:${c.bg};color:${c.fg};border-color:${c.bg}"><div class="n" style="color:${c.fg};opacity:.7">Consultório ${i+1}</div><div class="who">${n}</div><div class="role">${r}</div></div>`}).join("")+`</div>`;
+  // HOJE
+  const e=escala(now), fer=FERIADOS[todayIso];
+  let h=`<div class="dayhead"><h2>${DIAS[now.getDay()]}</h2><p>${now.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}</p>${fer?`<span class="hol">Feriado · ${fer}</span>`:""}</div>`;
+  if(!e){ h+=`<div class="closed">Sem atendimento hoje</div>`; }
+  else{
+    const vagas=e.filter(x=>x[0]==="VAGA").length;
+    h+=`<div class="stats"><div class="stat">${ICON_TOOTH}<div class="sep"></div><div><b>${e.length}</b><span>Consultórios</span></div></div>
+        <div class="stat">${ICON_CAL}<div class="sep"></div><div><b>${vagas}</b><span>${vagas===1?"Vaga":"Vagas"}</span></div></div></div>`;
+    h+=`<div class="rooms">`+e.map(([n,r],i)=>`<div class="room ${n==="VAGA"?"vaga":""}"><div class="bar" style="background:${cor(n)}"></div>
+        <div class="num"><small>CONSULTÓRIO</small><b>${pad(i)}</b></div><div class="vsep"></div>
+        <div class="who"><strong>${nome(n)}</strong>${r?`<span>${r}</span>`:""}</div></div>`).join("")+`</div>`;
+  }
   document.getElementById("hoje").innerHTML=h;
 
-  // Semana
-  h=`<div class="week">`;
-  for(let d=1;d<=6;d++) h+=`<div class="wday ${now.getDay()===d?"is-today":""}"><h3>${DIAS[d]}</h3><div class="wslots">`+S[d].map(([n,r],i)=>{const c=col(n);return `<div class="chip" style="background:${c.bg};color:${c.fg}"><span class="c">Consultório ${i+1}</span>${n}${role(r)}</div>`}).join("")+`</div></div>`;
+  // SEMANA
+  const rows=list=>list.map(([n,r],i)=>`<div class="row ${n==="VAGA"?"vaga":""}"><div class="bar" style="background:${cor(n)}"></div><div class="n">${pad(i)}</div><div class="p"><strong>${nome(n)}</strong>${r?`<span>${r}</span>`:""}</div></div>`).join("");
+  h=`<div class="list">`;
+  for(let d=1;d<=6;d++) h+=`<div class="block ${now.getDay()===d?"today":""}"><h3>${DIAS[d]}${now.getDay()===d?"<small>hoje</small>":""}</h3>${rows(S[d])}</div>`;
   document.getElementById("semana").innerHTML=h+`</div>`;
 
-  // Mês
-  const y=2027,m=0; h=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado"].map(x=>`<div class="h">${x}</div>`).join("");
-  const lead=(new Date(y,m,1).getDay()+6)%7; for(let i=0;i<lead;i++) h+=`<div class="cell blank"></div>`;
-  for(let day=1;day<=new Date(y,m+1,0).getDate();day++){
-    const d=new Date(y,m,day); if(d.getDay()===0) continue;
-    const k=iso(d), f=FERIADOS[k], es=escalaDo(d);
-    h+=`<div class="cell ${f?"holiday":""} ${k===todayIso?"is-today":""} ${k<todayIso?"past":""}"><div class="d"><span>${String(day).padStart(2,"0")}/01<span class="wd">${DIAS[d.getDay()]}</span></span>${f?"<em>Feriado</em>":""}</div>`;
-    if(es) h+=es.map(([n],i)=>{const c=col(n);return `<div class="mini" style="background:${c.bg};color:${c.fg}" title="Consultório ${i+1}: ${n}">${i+1} · ${n}</div>`}).join("");
-    if(f) h+=`<div class="hol">${f}</div>`;
+  // JANEIRO 2027
+  h=`<div class="list">`;
+  for(let day=1;day<=31;day++){
+    const d=new Date(2027,0,day); if(d.getDay()===0) continue;
+    const k=iso(d), f=FERIADOS[k], es=escala(d);
+    h+=`<div class="block ${k===todayIso?"today":""} ${k<todayIso?"past":""}"><h3>${String(day).padStart(2,"0")}/01<small>${DIAS[d.getDay()]}</small></h3>`;
+    if(f) h+=`<div class="holnote">Feriado · ${f}</div>`;
+    h+= es ? rows(es) : `<div class="row"><div class="p"><span style="margin:0">Sem atendimento</span></div></div>`;
     h+=`</div>`;
   }
-  document.getElementById("mes").innerHTML=`<div class="cal">${h}</div>`;
-
-  // Legenda só com quem trabalha na unidade
-  const nomes=[...new Set(Object.values(S).flat().map(x=>x[0]))];
-  document.getElementById("legend").innerHTML=nomes.map(n=>{const c=col(n);return `<span class="chip" style="background:${c.bg};color:${c.fg}">${n==="VAGA"?"Vaga em aberto":n}</span>`}).join("");
+  document.getElementById("mes").innerHTML=h+`</div>`;
 }
 
-document.querySelectorAll("#units button").forEach(b=>b.onclick=()=>{unidade=b.dataset.u; location.hash=unidade; render();});
+document.querySelectorAll("#units button").forEach(b=>b.onclick=()=>{unidade=b.dataset.u; history.replaceState(null,"","#"+unidade); render();});
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#views button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));
