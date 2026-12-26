@@ -122,12 +122,27 @@ const POSTS=[
  {id:"0129",data:"2027-01-29",formato:"Reels",tema:"Sorrisos de janeiro",gancho:"Os sorrisos que entregamos em janeiro",fazer:"Muitos rostos sorrindo desde o primeiro segundo. Fecha o mês e chama para fevereiro."}
 ];
 
-// Onde as marcações ficam guardadas. Hoje: só no aparelho de quem marca.
-const CHAVE="pauta-costalima-2027-01";
+// Onde as marcações ficam guardadas: banco (Supabase), igual para todo mundo que abre o link.
+// Leitura livre; gravação só pela função pauta_marcar. Uma cópia fica no aparelho para abrir rápido.
+const SB_URL="https://flilmatpzucsedzztxie.supabase.co";
+const SB_KEY="sb_publishable_tFwSfmSazdvomDSS9YKtCA_2-As2X0Y";
+const SB_HEAD={apikey:SB_KEY,"Content-Type":"application/json"};
+const MES="2027-01";
+const CHAVE="pauta-costalima-"+MES;
 const store={
-  compartilhado:false,
   ler(){try{return JSON.parse(localStorage.getItem(CHAVE))||{}}catch(e){return {}}},
-  gravar(estado){try{localStorage.setItem(CHAVE,JSON.stringify(estado));return true}catch(e){return false}}
+  gravar(estado){try{localStorage.setItem(CHAVE,JSON.stringify(estado))}catch(e){}},
+  async buscar(){
+    const r=await fetch(`${SB_URL}/rest/v1/pauta_social?select=post_id,ok,link,quando&post_id=like.${MES}-*`,{headers:SB_HEAD,cache:"no-store"});
+    if(!r.ok)throw new Error("leitura "+r.status);
+    const novo={};
+    for(const l of await r.json())novo[l.post_id.slice(MES.length+1)]={ok:l.ok,link:l.link||"",quando:l.quando};
+    return novo;
+  },
+  async marcar(id,e){
+    const r=await fetch(`${SB_URL}/rest/v1/rpc/pauta_marcar`,{method:"POST",headers:SB_HEAD,body:JSON.stringify({p_post_id:MES+"-"+id,p_ok:!!e.ok,p_link:e.link||""})});
+    if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(x){}throw new Error(m||("gravação "+r.status))}
+  }
 };
 
 let estado=store.ler(), filtro="todos";
@@ -172,16 +187,30 @@ function desenhar(){
   document.getElementById("lista").innerHTML=h||`<div class="empty">${filtro==="feitos"?"Nenhum post marcado ainda.":"Tudo postado."}</div>`;
 }
 
+const pendentes=new Set();
+function aviso(t){document.getElementById("aviso").textContent=t}
+async function enviar(id){
+  pendentes.add(id);store.gravar(estado);aviso("Salvando…");
+  try{await store.marcar(id,estado[id]||{});pendentes.delete(id);if(!pendentes.size)aviso("Salvo. Todos que abrem este link veem as marcações.")}
+  catch(e){aviso(/link invalido/.test(e.message)?"O link precisa começar com https://":"Não foi possível salvar agora. Confira a internet; a marcação será reenviada.")}
+}
+async function sincronizar(){
+  for(const id of [...pendentes])await enviar(id);
+  if(pendentes.size)return;
+  if(document.activeElement&&document.activeElement.classList.contains("lnk"))return;
+  try{estado=await store.buscar();store.gravar(estado);desenhar();aviso("Todos que abrem este link veem as marcações.")}
+  catch(e){aviso("Sem conexão com o banco. Mostrando a última versão salva neste aparelho.")}
+}
 document.getElementById("lista").addEventListener("click",ev=>{
   const b=ev.target.closest(".chk");if(!b)return;
   const id=b.dataset.id,e=estado[id]||(estado[id]={});
   e.ok=!e.ok;e.quando=e.ok?new Date().toISOString():null;
-  salvar();desenhar();
+  desenhar();enviar(id);
   const novo=document.querySelector(`.chk[data-id="${id}"]`);if(novo)novo.focus();
 });
 document.getElementById("lista").addEventListener("change",ev=>{
   const i=ev.target.closest(".lnk");if(!i)return;
-  (estado[i.dataset.id]||(estado[i.dataset.id]={})).link=i.value.trim();salvar();
+  (estado[i.dataset.id]||(estado[i.dataset.id]={})).link=i.value.trim();enviar(i.dataset.id);
 });
 document.getElementById("filtro").addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
@@ -189,14 +218,9 @@ document.getElementById("filtro").addEventListener("click",ev=>{
   document.querySelectorAll("#filtro button").forEach(x=>x.classList.toggle("on",x===b));
   desenhar();
 });
-function salvar(){
-  const ok=store.gravar(estado);
-  document.getElementById("aviso").textContent=ok
-    ?(store.compartilhado?"":"As marcações ficam salvas só neste aparelho.")
-    :"Não foi possível salvar a marcação neste navegador.";
-}
-document.getElementById("aviso").textContent=store.compartilhado?"":"As marcações ficam salvas só neste aparelho.";
-desenhar();
+desenhar();sincronizar();
+setInterval(sincronizar,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincronizar()});
 </script>
 </body>
 </html>
