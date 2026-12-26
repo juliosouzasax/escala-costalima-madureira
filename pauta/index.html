@@ -187,10 +187,10 @@ function desenhar(){
   document.getElementById("lista").innerHTML=h||`<div class="empty">${filtro==="feitos"?"Nenhum post marcado ainda.":"Tudo postado."}</div>`;
 }
 
-const pendentes=new Set();
+const pendentes=new Set();let mudancas=0;
 function aviso(t){document.getElementById("aviso").textContent=t}
 async function enviar(id){
-  pendentes.add(id);store.gravar(estado);aviso("Salvando…");
+  mudancas++;pendentes.add(id);store.gravar(estado);aviso("Salvando…");
   try{await store.marcar(id,estado[id]||{});pendentes.delete(id);if(!pendentes.size)aviso("Salvo. Todos que abrem este link veem as marcações.")}
   catch(e){aviso(/link invalido/.test(e.message)?"O link precisa começar com https://":"Não foi possível salvar agora. Confira a internet; a marcação será reenviada.")}
 }
@@ -198,7 +198,7 @@ async function sincronizar(){
   for(const id of [...pendentes])await enviar(id);
   if(pendentes.size)return;
   if(document.activeElement&&document.activeElement.classList.contains("lnk"))return;
-  try{estado=await store.buscar();store.gravar(estado);desenhar();aviso("Todos que abrem este link veem as marcações.")}
+  try{const antes=mudancas,novo=await store.buscar();if(antes!==mudancas||pendentes.size)return;estado=novo;store.gravar(estado);desenhar();aviso("Todos que abrem este link veem as marcações.")}
   catch(e){aviso("Sem conexão com o banco. Mostrando a última versão salva neste aparelho.")}
 }
 document.getElementById("lista").addEventListener("click",ev=>{
